@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details | GauGram Udyog</title>
+  <link rel="stylesheet" href="css/product-detail.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="js/authCheck.js"></script>
+</head>
+<body class="loading">
+
+<!-- HEADER START -->
+<header class="header">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- Logo -->
+    <div class="logo" style="display:flex;align-items:center;gap:10px;">
+      <img src="images/logo-removebg-preview.png" style="height:40px;">
+      <h2 style="color:#2e7d32;margin:0;">
+        GauGram <span style="color:#4CAF50;">Udyog</span>
+      </h2>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" style="display:flex;align-items:center;gap:20px;">
+
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="product.html"><i class="fas fa-shopping-bag"></i> Products</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="contact.html"><i class="fas fa-phone-alt"></i> Contact</a>
+
+      <!-- USER LOGIN -->
+      <span id="auth-section"></span>
+
+      <!-- Cart -->
+      <a href="cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        Cart (<span id="cart-count">0</span>)
+      </a>
+
+    </nav>
+  </div>
+</header>
+<!-- HEADER END -->
+
+
+
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <div class="product-detail-container" id="product-detail">
+    <!-- Loading state -->
+    <div class="loading-state">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+      </div>
+      <p>Loading product details...</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get("id"), 10);
+
+    async function loadProduct() {
+      // 🚨 Guard: redirect if opened incorrectly
+      if (!productId || isNaN(productId)) {
+        window.location.href = "product.html";
+        return;
+      }
+
+      const res = await fetch(
+        `http://localhost:5000/api/products/${productId}`
+      );
+
+      if (!res.ok) {
+        document.getElementById("product-detail").innerHTML =
+          "<p>Product not found</p>";
+        return;
+      }
+
+      const p = await res.json();
+
+      document.getElementById("product-detail").innerHTML = `
+        <div class="product-detail-card">
+          <img src="images/${p.image}"
+               onerror="this.src='images/default-product.jpg'">
+
+          <div class="product-info">
+            <h1>${p.name}</h1>
+            <p class="price">₹${p.price}</p>
+            <p class="desc">
+              ${p.description || "No description available."}
+            </p>
+
+            <button onclick='addToCart(${JSON.stringify(p)})'>
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+<div id="cart-controls"></div>
+          </div>
+        </div>
+      `;
+
+showCartQuantity(p.id);
+    }
+
+    loadProduct();
+  </script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const authSection = document.getElementById("auth-section");
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user){
+
+    authSection.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;">
+        <i class="fas fa-user-circle" style="font-size:20px;color:#2e7d32;"></i>
+        <span>${user.name}</span>
+        <a href="#" id="logout-btn">Logout</a>
+      </div>
+    `;
+
+    document.getElementById("logout-btn").addEventListener("click", function(){
+
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      localStorage.removeItem("loginTime");
+
+      window.location.href="login.html";
+
+    });
+
+  }
+
+  else{
+
+    authSection.innerHTML = `
+      <a href="login.html">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    `;
+
+  }
+
+});
+</script>
+
+<script>
+
+function showCartQuantity(productId){
+
+const cart = JSON.parse(localStorage.getItem(getCartKey())) || [];
+
+const item = cart.find(p => p.id == productId);
+
+const container = document.getElementById("cart-controls");
+
+if(!container) return;
+
+if(item){
+
+container.innerHTML = `
+<div style="margin-top:10px;display:flex;align-items:center;gap:10px;">
+<button onclick="decreaseQty(${productId})">-</button>
+<span style="font-weight:bold;">${item.quantity}</span>
+<button onclick="increaseQty(${productId})">+</button>
+</div>
+`;
+
+}else{
+
+container.innerHTML = "";
+
+}
+
+}
+</script>
+
+</body>
+</html>

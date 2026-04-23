@@ -1,0 +1,84 @@
+<nav class="navbar"
+  style="
+    background: white;
+    box-shadow: 0 2px 20px rgba(46,125,50,0.1);
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  "
+>
+  <!-- Logo -->
+  <div class="logo"
+    style="
+      font-size: 24px;
+      font-weight: bold;
+      color: #2e7d32;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    "
+  >
+    <!-- Add your logo here -->
+    <img src="../images/logo-removebg-preview.png"  alt="GauGram Udyog Logo" style="height:40px; object-fit:contain;">
+    <span style="font-size: 28px; color: #1b5e20;">GauGram</span> 
+    <span style="color: #4CAF50;">Udyog</span>
+  </div>
+
+  <!-- Nav Links -->
+  <div class="nav-links"
+    style="
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    "
+  >
+    <nav class="navbar">
+        <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+        <a href="product.html"><i class="fas fa-shopping-bag"></i> Products</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        <a href="contact.html"><i class="fas fa-phone-alt"></i> Contact</a>
+
+
+    <!-- User Dynamic Links -->
+    <a href="my-orders.html" id="orders-link" class="nav-link" style="display:none;">My Orders</a>
+    <a href="login.html" id="login-link" class="nav-link">Login 🔑</a>
+    <a href="#" id="logout-link" class="nav-link" style="display:none;">Logout</a>
+    <a href="admin.html" id="admin-link" class="nav-link" style="display:none;">Admin 👑</a>
+
+    <!-- Cart -->
+    <a href="cart.html"
+      style="
+        background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        color: white !important;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      🛒 Cart (<span id="cart-count" style="
+        background: rgba(255, 255, 255, 0.2);
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        min-width: 28px;
+        text-align: center;
+      ">0</span>)
+    </a>
+  </div>
+</nav>

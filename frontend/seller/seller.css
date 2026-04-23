@@ -1,0 +1,142 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #e8f5e9, #f1f8e9);
+    color: #2d3e2f;
+}
+
+/* Navbar */
+nav {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+nav a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a5d6a7;
+}
+
+/* Container */
+.container {
+    max-width: 950px;
+    margin: 25px auto;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Card */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border-top: 4px solid #66bb6a;
+
+    /* Animation */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+/* Full width */
+.full {
+    grid-column: span 2;
+}
+
+/* Heading */
+h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #1b5e20;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #c8e6c9;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #43a047;
+    box-shadow: 0 0 6px rgba(67,160,71,0.3);
+}
+
+/* Button */
+button {
+    background: linear-gradient(135deg, #43a047, #66bb6a);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+}
+
+/* Product List */
+.product-item {
+    background: #f6fff7;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+
+    border-left: 3px solid #81c784;
+    transition: 0.3s;
+}
+
+.product-item:hover {
+    background: #e8f5e9;
+    transform: scale(1.02);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #1b5e20;
+    color: white;
+    margin-top: 20px;
+    font-size: 12px;
+}

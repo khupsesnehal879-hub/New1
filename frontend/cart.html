@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart | GauGram Udyog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cart.css"> <!-- Separate CSS file -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="loading">
+
+<!-- HEADER START -->
+<header class="header">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- Logo -->
+    <div class="logo" style="display:flex;align-items:center;gap:10px;">
+      <img src="images/logo-removebg-preview.png" style="height:40px;">
+      <h2 style="color:#2e7d32;margin:0;">
+        GauGram <span style="color:#4CAF50;">Udyog</span>
+      </h2>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" style="display:flex;align-items:center;gap:20px;">
+
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="product.html"><i class="fas fa-shopping-bag"></i> Products</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="contact.html"><i class="fas fa-phone-alt"></i> Contact</a>
+
+      <!-- USER LOGIN -->
+      <span id="auth-section"></span>
+
+      <!-- Cart -->
+      <a href="cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        Cart (<span id="cart-count">0</span>)
+      </a>
+
+    </nav>
+  </div>
+</header>
+<!-- HEADER END -->
+
+  <!-- NAVBAR -->
+  <div id="navbar"></div>
+
+  <div class="cart-container">
+    <div class="cart-header">
+      <h2><i class="fas fa-shopping-cart"></i> Your Shopping Cart</h2>
+      <p>Review your organic products and proceed to checkout</p>
+    </div>
+
+    <div class="cart-layout">
+      <!-- Cart Items Section -->
+      <div id="cart-items"></div>
+
+      <!-- Order Summary Section -->
+      <div id="cart-summary"></div>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="cart-features">
+      <h3 style="color: #2e7d32; margin-bottom: 20px;"><i class="fas fa-leaf"></i> Why Shop With Us?</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div class="feature-item">
+          <i class="fas fa-truck fa-lg"></i>
+          <div>
+            <strong>Free Shipping</strong>
+            <p>On all orders above ₹499</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-shield-alt fa-lg"></i>
+          <div>
+            <strong>100% Organic Guarantee</strong>
+            <p>Certified natural products</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-recycle fa-lg"></i>
+          <div>
+            <strong>Eco-Friendly Packaging</strong>
+            <p>Biodegradable materials used</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-hands-helping fa-lg"></i>
+          <div>
+            <strong>Supports Rural Communities</strong>
+            <p>Every purchase makes an impact</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+
+  <script>
+    function renderCart() {
+      const cartDiv = document.getElementById("cart-items");
+      const summaryDiv = document.getElementById("cart-summary");
+
+      if (!cart || cart.length === 0) {
+        cartDiv.innerHTML = `
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added any organic products to your cart yet.</p>
+            <a href="product.html" class="shop-btn">
+              <i class="fas fa-leaf"></i> Browse Products
+            </a>
+          </div>
+        `;
+        summaryDiv.innerHTML = "";
+        return;
+      }
+
+      let subtotal = 0;
+      let shipping = 49;
+      let discount = 0;
+
+      cartDiv.innerHTML = cart.map(item => {
+        const itemSubtotal = item.price * item.quantity;
+        subtotal += itemSubtotal;
+
+        return `
+          <div class="cart-item">
+            <div class="cart-item-image">
+              <i class="fas fa-seedling"></i>
+            </div>
+            
+            <div class="cart-item-details">
+              <h3>${item.name}</h3>
+              <p>${item.description || 'Organic, chemical-free product'}</p>
+              <span class="item-category">${item.category || 'Fertilizer'}</span>
+              
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="decreaseQty(${item.id})">−</button>
+                <span class="quantity-display">${item.quantity}</span>
+                <button class="qty-btn" onclick="increaseQty(${item.id})">+</button>
+              </div>
+              
+              <div class="item-actions">
+                <button class="remove-btn" onclick="removeFromCart(${item.id})">
+                  <i class="fas fa-trash"></i> Remove
+                </button>
+                <button class="save-btn">
+                  <i class="fas fa-heart"></i> Save for Later
+                </button>
+              </div>
+            </div>
+            
+            <div class="item-subtotal">
+              <div class="subtotal-label">Item Total</div>
+              <div class="subtotal-amount">₹${itemSubtotal}</div>
+              <div style="color: #888; font-size: 14px; margin-top: 5px;">
+                ₹${item.price} × ${item.quantity}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Calculate total
+      const total = subtotal + shipping - discount;
+      const isFreeShipping = subtotal >= 499;
+      if (isFreeShipping) {
+        shipping = 0;
+      }
+
+      // Removed promo code section from summary
+      summaryDiv.innerHTML = `
+        <h3 class="summary-title">Order Summary</h3>
+        
+        <div class="summary-details">
+          <div class="summary-row">
+            <span>Subtotal (${cart.length} items)</span>
+            <span>₹${subtotal}</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span style="${isFreeShipping ? 'color: #2e7d32; font-weight: bold;' : ''}">
+              ${isFreeShipping ? 'FREE' : '₹49'}
+            </span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Discount</span>
+            <span style="color: #2e7d32;">-₹${discount}</span>
+          </div>
+        </div>
+        
+        <div class="summary-row total-row">
+          <span>Total Amount</span>
+          <span>₹${total}</span>
+        </div>
+        
+        <button class="checkout-btn" onclick="goToCheckout()">
+          <i class="fas fa-lock"></i> Proceed to Checkout
+        </button>
+        
+        <div class="feature-item" style="margin-top: 20px; color: #666;">
+          <i class="fas fa-lock"></i>
+          <span>Secure & Encrypted Payment</span>
+        </div>
+        <div class="feature-item" style="color: #666;">
+          <i class="fas fa-undo"></i>
+          <span>30-Day Return Policy</span>
+        </div>
+      `;
+    }
+
+    function goToCheckout() {
+      const token = localStorage.getItem("token");
+
+      if (!cart || cart.length === 0) {
+        alert("Your cart is empty. Add some products first!");
+        return;
+      }
+
+      if (!token) {
+        localStorage.setItem("redirectAfterLogin", "checkout.html");
+        window.location.href = "login.html";
+        return;
+      }
+
+      window.location.href = "checkout.html";
+    }
+
+    renderCart();
+  </script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const authSection = document.getElementById("auth-section");
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user){
+
+    authSection.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;">
+        <i class="fas fa-user-circle" style="font-size:20px;color:#2e7d32;"></i>
+        <span>${user.name}</span>
+        <a href="#" id="logout-btn">Logout</a>
+      </div>
+    `;
+
+    document.getElementById("logout-btn").addEventListener("click", function(){
+
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      localStorage.removeItem("loginTime");
+
+      window.location.href="login.html";
+
+    });
+
+  }
+
+  else{
+
+    authSection.innerHTML = `
+      <a href="login.html">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    `;
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

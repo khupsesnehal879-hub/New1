@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us | GauGram Udyog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="js/authCheck.js"></script>
+  <style>
+    /* Contact Page Specific Styles */
+    body {
+      background: linear-gradient(135deg, #f7f7f7 0%, #e8f5e9 100%);
+      min-height: 100vh;
+    }
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Navbar Links */
+.navbar a {
+  color: #004d40;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar a:hover {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.navbar a.active {
+  background: #d0f0dc;
+  color: #1b5e20;
+}
+
+/* CART BUTTON */
+.cart-btn {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20);
+  color: white !important;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.cart-btn:hover {
+  background: linear-gradient(135deg, #1b5e20, #2e7d32);
+}
+
+/* USER MENU (Login icon + Logout button) */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f8f4;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+  border: 1px solid #d0f0dc;
+}
+
+.user-menu i {
+  font-size: 18px;
+  color: #2e7d32;
+}
+
+.user-menu span {
+  color: #333;
+}
+
+.user-menu a {
+  color: red;
+  text-decoration: none;
+  font-size: 14px;
+  margin-left: 5px;
+  font-weight: bold;
+}
+
+.user-menu a:hover {
+  text-decoration: underline;
+}
+    /* Contact Container */
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Contact Layout */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 992px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column - Contact Form */
+    .contact-form-container {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #2e7d32, #ffeb3b, #2e7d32);
+    }
+
+    .contact-form-container h2 {
+      color: #2e7d32;
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-form-container > p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .form-group label i {
+      color: #2e7d32;
+      margin-right: 8px;
+      width: 20px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #f9f9f9;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #2e7d32;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .form-hint {
+      font-size: 14px;
+      color: #666;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+    }
+
+    .submit-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Message Response */
+    #msg {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+
+    #msg.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+      display: block;
+    }
+
+    #msg.error {
+      background: #ffebee;
+      color: #d32f2f;
+      border: 1px solid #ffcdd2;
+      display: block;
+    }
+
+    /* Right Column - Contact Info */
+    .contact-info-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .info-card h3 {
+      color: #2e7d32;
+      font-size: 24px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e8f5e9;
+    }
+
+    /* Contact Details */
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 15px;
+      background: #f9fdf9;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      background: #e8f5e9;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: #2e7d32;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-content h4 {
+      margin: 0 0 5px;
+      color: #333;
+      font-size: 18px;
+    }
+
+    .contact-content p {
+      margin: 0;
+      color: #666;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .contact-content a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* Office Hours */
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hour-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+
+    .hour-item:last-child {
+      border-bottom: none;
+    }
+
+    .day {
+      color: #333;
+      font-weight: 500;
+    }
+
+    .time {
+      color: #2e7d32;
+      font-weight: 500;
+    }
+
+    /* FAQ Section */
+    .faq-item {
+      margin-bottom: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 20px;
+      background: #f9fdf9;
+      font-weight: 600;
+      color: #333;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 20px;
+      max-height: 300px;
+    }
+
+    /* Map Placeholder */
+    .map-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #2e7d32;
+      margin-top: 20px;
+    }
+
+    .map-placeholder i {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    /* Social Media */
+    .social-media {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      justify-content: center;
+    }
+
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px);
+      color: white;
+    }
+
+    .social-icon.facebook:hover {
+      background: #1877f2;
+    }
+
+    .social-icon.twitter:hover {
+      background: #1da1f2;
+    }
+
+    .social-icon.instagram:hover {
+      background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+    }
+
+    .social-icon.linkedin:hover {
+      background: #0077b5;
+    }
+
+    .social-icon.whatsapp:hover {
+      background: #25d366;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contact-header h1 {
+        font-size: 32px;
+      }
+      
+      .contact-form-container,
+      .info-card {
+        padding: 25px;
+      }
+      
+      .contact-layout {
+        gap: 25px;
+      }
+      
+      .contact-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .contact-icon {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- Logo -->
+    <div class="logo" style="display:flex;align-items:center;gap:10px;">
+      <img src="images/logo-removebg-preview.png" style="height:40px;">
+      <h2 style="color:#2e7d32;margin:0;">
+        GauGram <span style="color:#4CAF50;">Udyog</span>
+      </h2>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" style="display:flex;align-items:center;gap:20px;">
+
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="product.html"><i class="fas fa-shopping-bag"></i> Products</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="contact.html"><i class="fas fa-phone-alt"></i> Contact</a>
+
+      <!-- USER LOGIN -->
+      <span id="auth-section"></span>
+
+      <!-- Cart -->
+      <a href="cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        Cart (<span id="cart-count">0</span>)
+      </a>
+
+    </nav>
+  </div>
+</header>
+
+<div id="navbar"></div>
+
+<div class="contact-header">
+  <h1><i class="fas fa-headset"></i> Get in Touch</h1>
+  <p>We're here to help you with any questions about our organic products, orders, or sustainable farming practices.</p>
+</div>
+
+<div class="contact-container">
+  <div class="contact-layout">
+    <!-- Left Column - Contact Form -->
+    <div class="contact-form-container">
+      <h2><i class="fas fa-envelope"></i> Send Us a Message</h2>
+      <p>Fill out the form below and our team will get back to you within 24 hours.</p>
+      
+      <div class="form-group">
+        <label for="name"><i class="fas fa-user"></i> Your Name *</label>
+        <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+        <div class="form-hint"><i class="fas fa-info-circle"></i> Please provide your complete name</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email"><i class="fas fa-envelope"></i> Email Address *</label>
+        <input type="email" id="email" class="form-control" placeholder="Enter your email address">
+        <div class="form-hint"><i class="fas fa-info-circle"></i> We'll send our response to this email</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="message"><i class="fas fa-comment"></i> Your Message *</label>
+        <textarea id="message" class="form-control" placeholder="Please describe your inquiry in detail..."></textarea>
+        <div class="form-hint"><i class="fas fa-info-circle"></i> Be as detailed as possible for faster assistance</div>
+      </div>
+      
+      <button class="submit-btn" onclick="sendMessage()">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+      
+      <div id="msg"></div>
+    </div>
+
+    <!-- Right Column - Contact Information -->
+    <div class="contact-info-container">
+      <!-- Contact Details Card -->
+      <div class="info-card">
+        <h3><i class="fas fa-map-marker-alt"></i> Contact Details</h3>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-content">
+              <h4>Our Office</h4>
+              <p>GauGram Udyog <br>
+              Ayodha Nagar, Old City<br>
+             Akola Maharashtra - 248001</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-content">
+              <h4>Phone & WhatsApp</h4>
+              <p><a href="tel:+919518725561">+91 9518725561</a><br>
+              <a href="tel:+917709201260">+91 7709201260</a></p>
+              <p style="margin-top: 5px; font-size: 14px;">Available 9 AM - 7 PM, Mon-Sat</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-content">
+              <h4>Email Address</h4>
+              <p><a href="mailto:support@gaugramudyog.com">support@gaugramudyog.com</a><br>
+              <a href="mailto:orders@gaugramudyog.com">orders@gaugramudyog.com</a></p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="social-media">
+          <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/feed/" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://web.whatsapp.com/" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Office Hours Card -->
+      <div class="info-card">
+        <h3><i class="fas fa-clock"></i> Office Hours</h3>
+        <div class="hours-list">
+          <div class="hour-item">
+            <span class="day">Monday - Friday</span>
+            <span class="time">9:00 AM - 7:00 PM</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">Saturday</span>
+            <span class="time">10:00 AM - 5:00 PM</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">Sunday</span>
+            <span class="time">Emergency Support Only</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">Public Holidays</span>
+            <span class="time">Limited Support</span>
+          </div>
+        </div>
+        
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt"></i>
+          <p>Our Office Location</p>
+          <small>Akola, Maharashtra</small>
+        </div>
+      </div>
+
+      <!-- FAQ Card -->
+      <div class="info-card">
+        <h3><i class="fas fa-question-circle"></i> Frequently Asked</h3>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              How long does delivery take?
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Orders are typically delivered within 5-7 business days. Rural areas may take additional 2-3 days. You'll receive tracking information once your order ships.
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Are your products certified organic?
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Yes, all our products are certified organic by the appropriate agricultural authorities. We maintain strict quality control and provide certification details with each product.
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              Do you offer bulk discounts?
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              Yes, we offer special pricing for farmers and agricultural cooperatives purchasing in bulk. Contact our sales team for customized quotes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="js/layout.js"></script>
+
+<script>
+  // FAQ Toggle Function
+  function toggleFAQ(element) {
+    const faqItem = element.parentElement;
+    faqItem.classList.toggle('active');
+    
+    const icon = element.querySelector('i');
+    if (faqItem.classList.contains('active')) {
+      icon.classList.remove('fa-chevron-down');
+      icon.classList.add('fa-chevron-up');
+    } else {
+      icon.classList.remove('fa-chevron-up');
+      icon.classList.add('fa-chevron-down');
+    }
+  }
+
+  async function sendMessage() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const msgEl = document.getElementById("msg");
+    const button = document.querySelector('.submit-btn');
+    
+    // Clear previous messages
+    msgEl.className = '';
+    msgEl.style.display = 'none';
+
+    // Validate fields
+    if (!name || !email || !message) {
+      msgEl.innerText = "Please fill in all required fields";
+      msgEl.className = 'error';
+      msgEl.style.display = 'block';
+      return;
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      msgEl.innerText = "Please enter a valid email address";
+      msgEl.className = 'error';
+      msgEl.style.display = 'block';
+      return;
+    }
+
+    // Show loading state
+    const originalText = button.innerHTML;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    button.disabled = true;
+
+    try {
+     const res = await fetch("http://localhost:5000/api/contact/contact_messages", {
+          method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          name, 
+          email, 
+          message,
+          timestamp: new Date().toISOString(),
+          source: 'website_contact_form'
+        })
+      });
+
+      const data = await res.json();
+      
+      if (res.ok) {
+        msgEl.innerText = "Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.";
+        msgEl.className = 'success';
+        msgEl.style.display = 'block';
+        
+        // Clear form
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("message").value = "";
+        
+        // Scroll to message
+        msgEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        msgEl.innerText = data.message || "Failed to send message. Please try again.";
+        msgEl.className = 'error';
+        msgEl.style.display = 'block';
+      }
+    } catch (err) {
+      msgEl.innerText = "Network error. Please check your connection and try again.";
+      msgEl.className = 'error';
+      msgEl.style.display = 'block';
+      console.error(err);
+
+    } finally {
+      // Restore button
+      button.innerHTML = originalText;
+      button.disabled = false;
+    }
+  }
+
+  // Initialize FAQ items
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (!e.target.classList.contains('faq-question')) {
+          return;
+        }
+        toggleFAQ(e.target);
+      });
+    });
+  });
+</script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const authSection = document.getElementById("auth-section");
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if(user){
+
+    authSection.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;">
+        <i class="fas fa-user-circle" style="font-size:20px;color:#2e7d32;"></i>
+        <span>${user.name}</span>
+        <a href="#" id="logout-btn">Logout</a>
+      </div>
+    `;
+
+    document.getElementById("logout-btn").addEventListener("click", function(){
+
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      localStorage.removeItem("loginTime");
+
+      window.location.href="login.html";
+
+    });
+
+  }
+
+  else{
+
+    authSection.innerHTML = `
+      <a href="login.html">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    `;
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Gaugram Udyog Admin</title>
+
+<link rel="stylesheet" href="./css/admin.css">
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const token = localStorage.getItem("adminToken");
+
+if(!token){
+alert("Please login first");
+window.location.href = "adminlogin.html";
+}
+
+});
+</script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+<img src="./images/logo-removebg-preview.png">
+<h2>Gaugram Udyog</h2>
+</div>
+
+<ul class="nav-links">
+
+<li><a href="../index.html">Home</a></li>
+<li><a href="#">Products</a></li>
+<li><a href="#">Orders</a></li>
+<li><a href="#">Users</a></li>
+<li><a href="C:\Users\Administrator\Documents\project final year\gaugram-ecommerce\frontend\adminlogin.html">Login</a></li>
+
+</ul>
+
+<div class="user">
+<span id="adminName"></span>
+<button onclick="logout()">Logout</button>
+</div>
+
+</nav>
+
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+<div class="card">
+<h3>Total Users</h3>
+<p id="totalUsers">0</p>
+</div>
+
+<div class="card">
+<h3>Total Products</h3>
+<p id="totalProducts">0</p>
+</div>
+
+<div class="card">
+<h3>Total Orders</h3>
+<p id="totalOrders">0</p>
+</div>
+
+<div class="card">
+<h3>Total Sales</h3>
+<p id="totalSales">₹0</p>
+</div>
+
+</section>
+
+
+<!-- ORDERS -->
+
+<h2 class="section-title">Recent Orders</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>User</th>
+<th>Amount</th>
+<th>Delivery</th>
+<th>Cash/Online</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="ordersTable"></tbody>
+
+</table>
+
+
+<!-- PRODUCT ANALYSIS -->
+
+<h2 class="section-title">Product Analysis</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Stock</th>
+<th>Sold</th>
+<th>Remaining</th>
+</tr>
+</thead>
+
+<tbody id="productTable"></tbody>
+
+</table>
+
+
+<script src="./js/admin.js"></script>
+
+</body>
+</html>

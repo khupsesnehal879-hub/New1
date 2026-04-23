@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seller Dashboard</title>
+<link rel="stylesheet" href="seller.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Seller Dashboard</h1>
+
+<!-- CARDS -->
+<div class="cards">
+    <div class="card">
+        <h3>Members</h3>
+        <p id="members">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Products</h3>
+        <p id="products">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Profit</h3>
+        <p id="profit">₹0</p>
+    </div>
+</div>
+
+<!-- FORMS SECTION -->
+<div class="forms">
+
+    <!-- ADD MEMBER -->
+    <div class="form-box">
+        <h2>Add Member</h2>
+        <form id="memberForm">
+            <input type="text" id="mname" placeholder="Member Name" required>
+            <input type="text" id="mphone" placeholder="Phone">
+            <button type="submit">Add Member</button>
+        </form>
+    </div>
+
+   <div class="container">
+
+    <div class="grid">
+
+        <!-- Add Product -->
+        <form id="productForm">
+    <input type="text" id="name" placeholder="Product Name" required>
+    <textarea id="description" placeholder="Description"></textarea>
+    <input type="number" id="price" placeholder="Price" required>
+
+    <!-- Extra fields (IMPORTANT for your backend) -->
+    <input type="number" id="cost_price" placeholder="Cost Price" required>
+    <input type="number" id="stock" placeholder="Stock" required>
+    <input type="number" id="member_id" placeholder="Member ID" required>
+
+    <button type="submit">Add Product</button>
+</form>
+
+        <!-- Quick Info -->
+        <div class="card">
+            <h3>Seller Info</h3>
+            <p>Total Products: 10</p>
+            <p>Status: Active</p>
+        </div>
+
+        <!-- Product List -->
+        <div class="card full">
+            <h3>Your Products</h3>
+
+            <div class="product-list">
+                <div class="product-item">
+                    <span>Organic Soap</span>
+                    <span>₹120</span>
+                </div>
+
+                <div class="product-item">
+                    <span>Natural Fertilizer</span>
+                    <span>₹250</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- REPORT TABLE -->
+<h2>Member Report</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Products</th>
+<th>Profit</th>
+</tr>
+</thead>
+<tbody id="reportTable"></tbody>
+</table>
+
+</div>
+
+<script src="seller.js"></script>
+
+</body>
+</html>
